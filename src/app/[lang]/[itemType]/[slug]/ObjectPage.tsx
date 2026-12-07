@@ -10,6 +10,7 @@ import ObjectGroupThumbnail, {
 } from "@/components/object-group/ObjectGroupThumbnail";
 import ProjectSelect from "@/components/object-group/ProjectSelect";
 import { StartDsfrOnHydration } from "@/dsfr-bootstrap";
+import { Lang } from "@/i18n";
 import { parseObjectDocument } from "@/opensearch/parsers";
 import sharedStyles from "@/styles/shared.module.css";
 import { IOpenSearchDocument } from "@/types/IOpenSearch";
@@ -17,9 +18,9 @@ import { IOpenSearchDocument } from "@/types/IOpenSearch";
 import styles from "./ObjectPage.module.css";
 import pageStyles from "./page.module.css";
 import { getTranslations } from "../../dictionaries";
-import { IPageParam } from "../../types";
 
-interface IObjectPageParams extends IPageParam {
+interface IObjectPageParams {
+  lang: Lang;
   item: IOpenSearchDocument;
 }
 

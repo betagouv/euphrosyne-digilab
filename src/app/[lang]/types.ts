@@ -1,5 +1,5 @@
-import { Lang } from "@/i18n";
-
 export interface IPageParam {
-  lang: Lang;
+  // Raw route segment: any path reaching `[lang]` (e.g. `/robots.txt`) lands
+  // here, so pages must check it with `isLang` before using it.
+  lang: string;
 }

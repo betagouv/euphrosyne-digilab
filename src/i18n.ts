@@ -8,11 +8,14 @@ export type Lang = "fr" | "en";
 export const langs: Lang[] = ["fr", "en"];
 export const defaultLangKey: Lang = "fr";
 
+export const isLang = (value: string | null | undefined): value is Lang =>
+  (langs as string[]).includes(value ?? "");
+
 export const getPathnameLangKey = (pathname: string | null): Lang => {
   if (!pathname) return defaultLangKey;
   const lang = pathname.split("/")[1];
-  if ((langs as string[]).includes(lang)) {
-    return lang as Lang;
+  if (isLang(lang)) {
+    return lang;
   }
   return defaultLangKey;
 };

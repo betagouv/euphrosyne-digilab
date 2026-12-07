@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+
 import { searchCatalog } from "@/clients/search";
 import AboutSection, {
   AboutSectionContent,
@@ -18,6 +20,7 @@ import {
   SearchSection,
   SearchSectionContent,
 } from "@/components/index/SearchSection";
+import { isLang } from "@/i18n";
 import { parseProjectDocument } from "@/opensearch/parsers";
 import { IProjectItem } from "@/types/ICatalog";
 
@@ -47,6 +50,7 @@ export default async function Page({
   params: Promise<IPageParam>;
 }) {
   const { lang } = await params;
+  if (!isLang(lang)) notFound();
   let lastProjects: IProjectItem[] = [];
   try {
     lastProjects = await getLastProjects();
