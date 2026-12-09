@@ -1,22 +1,16 @@
 import { notFound } from "next/navigation";
 
-import { listAllObjects, listAllProjects } from "@/clients/search";
+import { listAllProjects } from "@/clients/search";
 import { ProjectDescriptionContent } from "@/components/project/ProjectDescription";
 import { ProjectObjectsContent } from "@/components/project/ProjectObjects";
 import { RunCardContent } from "@/components/run/RunCard";
 import { StartDsfrOnHydration } from "@/dsfr-bootstrap";
-import { langs } from "@/i18n";
-import { SearchHit } from "@/types/IOpenSearch";
+import { isLang, langs } from "@/i18n";
 
+import { getItem, ICatalogItemParams } from "./getItem";
 import ObjectPage from "./ObjectPage";
 import ProjectPage from "./ProjectPage";
 import { getTranslations } from "../../dictionaries";
-import { IPageParam } from "../../types";
-
-interface IProjectPageParams extends IPageParam {
-  slug: string;
-  itemType: string;
-}
 
 export interface ProjectTemplateContent {
   catalog: string;
@@ -43,35 +37,17 @@ export const generateStaticParams = async () => {
   }
 };
 
-async function getItem({ itemType, slug, lang }: IProjectPageParams) {
-  const translations = getTranslations(lang);
-
-  let listFn: () => Promise<SearchHit[]>;
-
-  if (itemType === translations._system.project) {
-    listFn = listAllProjects;
-  } else if (itemType === translations._system.object) {
-    listFn = listAllObjects;
-  } else {
-    throw new Error(`Unknown object type: ${itemType}`);
-  }
-
-  const items = await listFn();
-  return items.find((item) => item._source.slug === slug)?._source || null;
-}
-
 export default async function CatalogItemPage({
   params,
 }: {
-  params: Promise<IProjectPageParams>;
+  params: Promise<ICatalogItemParams>;
 }) {
   const awaitedParams = await params;
   const { lang } = awaitedParams;
-  const item = await getItem(awaitedParams);
+  if (!isLang(lang)) notFound();
 
-  if (!item) {
-    return notFound();
-  }
+  const item = await getItem(awaitedParams);
+  if (!item) notFound();
 
   return (
     <div>

@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+
 import CatalogFilters, {
   CatalogFiltersContent,
 } from "@/catalog/components/CatalogFilters";
@@ -14,6 +16,7 @@ import SearchResultsCount from "@/catalog/components/SearchResultsCount";
 import SortSelect, { SortSelectContent } from "@/catalog/components/SortSelect";
 import { CatalogProviders } from "@/catalog/providers";
 import { StartDsfrOnHydration } from "@/dsfr-bootstrap";
+import { isLang } from "@/i18n";
 
 import { getTranslations } from "../dictionaries";
 import { IPageParam } from "../types";
@@ -43,6 +46,7 @@ export default async function CatalogPage({
   params: Promise<IPageParam>;
 }) {
   const { lang } = await params;
+  if (!isLang(lang)) notFound();
 
   const translations = getTranslations(lang);
 

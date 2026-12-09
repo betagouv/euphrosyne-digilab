@@ -1,8 +1,11 @@
+import { notFound } from "next/navigation";
+
 import CartDataRequest from "@/cart/CartDataRequest";
 import CartTable from "@/cart/CartTable";
 import CCByLink from "@/components/CCByLink";
 import CCByLogos from "@/components/CCByLogos";
 import { StartDsfrOnHydration } from "@/dsfr-bootstrap";
+import { isLang } from "@/i18n";
 
 import { getTranslations } from "../dictionaries";
 import { IPageParam } from "../types";
@@ -29,6 +32,7 @@ export default async function CartPage({
   params: Promise<IPageParam>;
 }) {
   const { lang } = await params;
+  if (!isLang(lang)) notFound();
 
   const translations = getTranslations(lang);
 

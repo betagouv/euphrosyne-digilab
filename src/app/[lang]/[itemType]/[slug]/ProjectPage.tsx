@@ -12,6 +12,7 @@ import {
 import SetCurrentProject from "@/components/project/SetCurrentProject";
 import { RunCardContent } from "@/components/run/RunCard";
 import { StartDsfrOnHydration } from "@/dsfr-bootstrap";
+import { Lang } from "@/i18n";
 import { parseProjectDocument } from "@/opensearch/parsers";
 import sharedStyles from "@/styles/shared.module.css";
 import { IObjectGroup } from "@/types/ICatalog";
@@ -20,9 +21,9 @@ import { Leader } from "@/types/project";
 
 import styles from "./page.module.css";
 import { getTranslations } from "../../dictionaries";
-import { IPageParam } from "../../types";
 
-interface IProjectPageParams extends IPageParam {
+interface IProjectPageParams {
+  lang: Lang;
   item: IOpenSearchDocument;
 }
 
